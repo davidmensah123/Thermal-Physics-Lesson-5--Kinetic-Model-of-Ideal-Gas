@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinetic Model of an Ideal Gas - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+        .task-box {
+            border-left: 4px solid #10b981;
+            background: #ecfdf5;
+        }
+        .derivation-block {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        .formula {
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Header -->
+    <header class="bg-slate-950 text-white py-12 px-6 shadow-lg border-b border-emerald-500/30">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-emerald-200 to-teal-400">
+                Kinetic Model of an Ideal Gas
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-emerald-950 text-emerald-300 border border-emerald-800/50 px-3 py-1 rounded-full text-sm font-semibold">Ideal Gas Equation</span>
+                <span class="bg-emerald-950 text-emerald-300 border border-emerald-800/50 px-3 py-1 rounded-full text-sm font-semibold">Microscopic Pressure</span>
+                <span class="bg-emerald-950 text-emerald-300 border border-emerald-800/50 px-3 py-1 rounded-full text-sm font-semibold">Diatomic Rotation</span>
+                <span class="bg-emerald-950 text-emerald-300 border border-emerald-800/50 px-3 py-1 rounded-full text-sm font-semibold">Gas Centrifugation</span>
+            </div>
+            <div class="bg-emerald-950/40 p-6 rounded-xl border border-emerald-900/40">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">AQA / OCR / EDEXCEL / IB</div>
+                <h2 class="text-xl font-semibold mb-2 text-emerald-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1 text-slate-300">
+                    <li>Define the ideal gas equation of state $PV = nRT = N k_B T$ and understand why $PV$ represents work done.</li>
+                    <li>Contrast the assumptions of the ideal gas model with the behavior of real gases.</li>
+                    <li>Derive the microscopic kinetic model pressure equation: $P = \frac{1}{3}\rho \overline{c^2}$.</li>
+                    <li>Explain the Maxwell-Boltzmann distribution of molecular speeds and its temperature dependence.</li>
+                    <li>Analyze the circular rotational mechanics of diatomic gas molecules.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Nature of Science -->
+        <section class="prose prose-emerald max-w-none">
+            <h2 class="text-2xl font-bold border-b-2 border-emerald-200 pb-2">Nature of Science</h2>
+            <p class="italic text-slate-600">
+                "Our understanding of gases transitioned from qualitative philosophical assertions to quantitative kinetic models through collaboration and progressive modeling. By treating chaotic, random molecular collisions as elastic events, physicists successfully modeled real gases based on ideal behaviors. Today, this statistical approach underpins thermodynamics, mechanics, and quantum probabilities where certainty is replaced by statistical distribution."
+            </p>
+        </section>
+
+        <!-- Section 1: The Equation of State -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-emerald-200 pb-2">1. The Ideal Gas Equation of State</h2>
+            <p>
+                Avogadro’s hypothesis states that all gases at the same temperature and pressure contain equal numbers of particles per unit volume. Combining the experimental gas relationships yields the **Ideal Gas Equation of State**:
+            </p>
+            <div class="derivation-block text-center text-xl font-bold text-slate-900">
+                $$P V = n R T \quad \text{and} \quad P V = N k_B T$$
+            </div>
+            <p class="text-sm">
+                Where $P$ is pressure ($\text{Pa}$), $V$ is volume ($\text{m}^3$), $n$ is the number of moles, $R$ is the molar gas constant ($8.31\text{ J K}^{-1}\text{ mol}^{-1}$), $N$ is the total number of molecules, $k_B$ is the Boltzmann constant ($1.38 \times 10^{-23}\text{ J K}^{-1}$), and $T$ is the absolute temperature ($\text{K}$).
+            </p>
+
+            <h3 class="font-bold text-lg text-emerald-950 mt-6">Deduction: Why $PV$ represents Work Done</h3>
+            <p class="text-sm text-slate-600">
+                The product of Pressure and Volume ($PV$) is dimensionally equivalent to mechanical Work Done ($W = F \cdot s$):
+            </p>
+            <div class="derivation-block space-y-2 text-sm">
+                <div>Consider a gas enclosed inside a cylinder of cross-sectional area $A$ with a movable piston:</div>
+                <div class="pl-6 font-mono font-bold text-slate-700">$$\text{Pressure } P = \frac{\text{Force } F}{A} \implies F = P \cdot A \quad (\text{Equation 1})$$</div>
+                <div>If the gas expands, pushing the piston out by a small distance $\Delta x$, the work done by the gas is:</div>
+                <div class="pl-6 font-mono font-bold text-slate-700">$$W = F \cdot \Delta x \quad (\text{Equation 2})$$</div>
+                <div>Substitute Equation 1 into Equation 2:</div>
+                <div class="pl-6 font-mono font-bold text-slate-700">$$W = (P \cdot A) \cdot \Delta x$$</div>
+                <div>Recognizing that $A \cdot \Delta x$ is the change in volume ($\Delta V$):</div>
+                <div class="text-center font-bold text-emerald-900 text-lg py-2">
+                    $$W = P \cdot \Delta V$$
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Ideal Gases vs. Real Gases -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-emerald-200 pb-2">2. Ideal Gases vs. Real Gases</h2>
+            <p>
+                An <strong>ideal gas</strong> is a theoretical construct that perfectly obeys the equation of state $PV = nRT$ under all conditions. However, actual gases (**real gases**) deviate from this model under extreme conditions.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded font-bold">Why Real Gases Deviate</span>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        At **high pressures**, molecules are compressed close together, meaning their actual physical volume is no longer negligible compared to the container volume. 
+                        At **low temperatures**, molecules move slowly, allowing weak intermolecular attractive forces (van der Waals forces) to pull them together, reducing the impact force on the walls.
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded font-bold">When Real Gases Behave Ideally</span>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        A real gas behaves most like an ideal gas at **high temperatures** and **low pressures**. Under these conditions, the molecules move too quickly for attractive forces to have an effect, and they are spaced far enough apart that their individual molecular volume is negligible.
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="font-bold text-lg text-emerald-950 mt-6">The van der Waals Equation of State</h3>
+            <p class="text-sm">
+                To describe real gases, Johannes van der Waals modified the ideal gas law to account for molecular volume and intermolecular forces:
+            </p>
+            <div class="derivation-block text-center text-lg font-bold text-slate-900">
+                $$\left(P + \frac{a n^2}{V^2}\right)(V - n b) = n R T$$
+            </div>
+            <p class="text-xs text-slate-500">
+                Where $a$ represents the strength of the attractive intermolecular forces (reducing effective wall pressure) and $b$ represents the finite volume occupied by one mole of gas molecules.
+            </p>
+        </section>
+
+        <!-- Section 3: Microscopic Model of Pressure -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-emerald-200 pb-2">3. The Microscopic Kinetic Model of a Gas</h2>
+            
+            <h3 class="font-bold text-lg text-emerald-950 mt-4">Assumptions of the Kinetic Model (The Ideal Gas Assumptions)</h3>
+            <p class="text-sm">
+                To derive a simplified mathematical model of gas behavior, physicists make several key simplifying assumptions about the nature and interactions of gas molecules. These ideal behaviors are summarized using the **RAVED** mnemonic:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-emerald-200 text-emerald-900 text-xs px-2 py-0.5 rounded font-bold font-mono">R - Random Motion</span>
+                        <p class="text-xs text-slate-700 mt-2">
+                            Molecules are in continuous, rapid, random, straight-line motion. They travel in straight paths until colliding with other molecules or the container walls.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-emerald-200 text-emerald-900 text-xs px-2 py-0.5 rounded font-bold font-mono">A - Attraction Forces</span>
+                        <p class="text-xs text-slate-700 mt-2">
+                            There are no intermolecular forces of attraction or repulsion between the molecules, or between the molecules and the container walls, except during collisions.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-emerald-200 text-emerald-900 text-xs px-2 py-0.5 rounded font-bold font-mono">V - Volume of Molecules</span>
+                        <p class="text-xs text-slate-700 mt-2">
+                            The volume of the gas molecules themselves is completely negligible compared to the total volume occupied by the gas (the volume of the container).
+                        </p>
+                    </div>
+                </div>
+                <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-emerald-200 text-emerald-900 text-xs px-2 py-0.5 rounded font-bold font-mono">E - Elastic Collisions</span>
+                        <p class="text-xs text-slate-700 mt-2">
+                            All collisions—whether between molecules or with the walls of the container—are perfectly elastic. This means kinetic energy is conserved during impacts.
+                        </p>
+                    </div>
+                </div>
+                <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 flex flex-col justify-between md:col-span-2">
+                    <div>
+                        <span class="bg-emerald-200 text-emerald-900 text-xs px-2 py-0.5 rounded font-bold font-mono">D - Duration of Collisions</span>
+                        <p class="text-xs text-slate-700 mt-2">
+                            The time duration of a single collision (the contact time) is negligible compared to the time interval spent by a molecule travelling freely between collisions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2 text-xs text-slate-600">
+                <p class="font-bold text-slate-800">Additional Thermodynamic Assumptions:</p>
+                <ul class="list-disc ml-5 space-y-1">
+                    <li><strong>Newtonian Mechanics:</strong> Newton's laws of motion apply directly to all molecular collisions.</li>
+                    <li><strong>Large Sample Size:</strong> The gas contains an extremely large number of identical, perfectly spherical molecules, ensuring statistical laws apply.</li>
+                    <li><strong>No Gravitational Effect:</strong> Gravitational forces acting on the molecules are completely neglected; their thermal kinetic speed is far greater than any gravitational drift.</li>
+                </ul>
+            </div>
+
+            <h3 class="font-bold text-lg text-emerald-950 mt-8">Deriving the Pressure Equation</h3>
+            <p class="text-sm">
+                To derive the macroscopic pressure of a gas from its microscopic properties, we consider gas molecules of mass $m$ colliding elastically with the walls of a cubic container of side length $L$.
+            </p>
+            <div class="derivation-block space-y-2 text-sm">
+                <div>1. A single molecule traveling with velocity components $(v_x, v_y, v_z)$ collides elastically with a wall perpendicular to the x-axis. The change in momentum ($\Delta p$) is:</div>
+                <div class="pl-6 font-mono">$$\Delta p = m(-v_x) - m(v_x) = -2mv_x$$</div>
+                <div>2. The time interval $\Delta t$ between successive collisions with this same wall is the time taken to travel back and forth across the cube:</div>
+                <div class="pl-6 font-mono">$$\Delta t = \frac{2L}{v_x}$$</div>
+                <div>3. According to Newton's Second Law, the average force $F_x$ exerted on the wall during this time is:</div>
+                <div class="pl-6 font-mono">$$F_x = \frac{|\Delta p|}{\Delta t} = \frac{2mv_x}{\frac{2L}{v_x}} = \frac{m v_x^2}{L}$$</div>
+                <div>4. Summing this force across all $N$ independent molecules inside the box, and using the definition of average mean square speed ($\overline{v_x^2}$):</div>
+                <div class="pl-6 font-mono">$$\Sigma F_x = \frac{m N \overline{v_x^2}}{L}$$</div>
+                <div>5. Since the motion is completely random and isotropic, the mean square velocity components in all three dimensions are equal ($\overline{c^2} = \overline{v_x^2} + \overline{v_y^2} + \overline{v_z^2} = 3\overline{v_x^2}$):</div>
+                <div class="pl-6 font-mono">$$\overline{v_x^2} = \frac{1}{3}\overline{c^2}$$</div>
+                <div>6. Pressure is force divided by cross-sectional area ($A = L^2$):</div>
+                <div class="text-center font-bold text-emerald-950 text-lg py-2">
+                    $$P = \frac{\Sigma F_x}{L^2} = \frac{m N \overline{c^2}}{3 L^3} \implies P = \frac{1}{3} \frac{N m}{V} \overline{c^2} = \frac{1}{3} \rho \overline{c^2}$$
+                </div>
+            </div>
+            <p class="text-sm">
+                Where $\rho = \frac{Nm}{V}$ is the density of the gas, and $\overline{c^2}$ is the mean square molecular speed.
+            </p>
+        </section>
+
+        <!-- Section 4: Kinetic Energy and Rotational Circular Motion -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-emerald-200 pb-2">4. Molecular Energy &amp; Rotational Circular Motion</h2>
+            <p>
+                Equating the macroscopic ideal gas equation ($PV = N k_B T$) with the microscopic derivation ($PV = \frac{1}{3} N m \overline{c^2}$) yields the average translational kinetic energy of a gas molecule:
+            </p>
+            <div class="derivation-block text-center text-xl font-bold text-slate-900">
+                $$\frac{1}{3} N m \overline{c^2} = N k_B T \implies \overline{E_k} = \frac{1}{2} m \overline{c^2} = \frac{3}{2} k_B T$$
+            </div>
+            
+            <h3 class="font-bold text-lg text-emerald-950 mt-6">Diatomic Molecules and Circular Rotation</h3>
+            <p class="text-sm">
+                Simple monatomic gases possess only translational kinetic energy. However, **diatomic gases** (like $O_2$ or $N_2$) behave as dumbbell structures. In addition to moving linearly, these molecules spin about their center of mass in **continuous circular motion**.
+            </p>
+            <div class="bg-emerald-50 border border-emerald-200 p-5 rounded-xl space-y-2 text-sm text-emerald-900">
+                <p>
+                    This rotational degree of freedom is characterized by circular mechanics. A molecule with moment of inertia $I$ spinning with circular angular speed $\omega$ holds rotational kinetic energy:
+                </p>
+                <div class="text-center font-mono font-bold text-base my-2">
+                    $$E_{\text{rot}} = \frac{1}{2} I \omega^2$$
+                </div>
+                <p class="text-xs">
+                    According to the Equipartition Theorem, at thermal equilibrium, energy is shared equally among all active degrees of freedom. At room temperature, the average rotational kinetic energy matches translational components, with the circular angular speed scaling directly with temperature: $\omega_{\text{rms}} \propto \sqrt{T}$.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 5: The Maxwell-Boltzmann Distribution -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-emerald-200 pb-2">5. The Maxwell-Boltzmann Distribution</h2>
+            <p>
+                Although the molecules in a gas have a well-defined *average* kinetic energy at a given temperature, individual molecules move at vastly different speeds due to continuous random collisions. The statistical distribution of these speeds is described by the **Maxwell-Boltzmann distribution curve**.
+            </p>
+
+            <!-- Custom Vector SVG of the Maxwell-Boltzmann Distribution Curves -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col items-center">
+                <svg width="450" height="250" viewBox="0 0 450 250" class="overflow-visible w-full max-w-[450px]">
+                    <!-- Axes -->
+                    <line x1="50" y1="210" x2="420" y2="210" stroke="#334155" stroke-width="2" /> <!-- x-axis (speed) -->
+                    <line x1="50" y1="30" x2="50" y2="210" stroke="#334155" stroke-width="2" /> <!-- y-axis (fraction) -->
+                    <text x="235" y="235" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b">Molecular Speed $v$</text>
+                    <text x="15" y="120" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b" transform="rotate(-90 15 120)">Relative Number of Molecules</text>
+
+                    <!-- Cold Temperature Curve (Narrow, Tall, Highly Asymmetric) -->
+                    <!-- Rises sharply from (50, 210) to peak at (105, 45), then descends with a long flat tail -->
+                    <path d="M 50 210 C 70 210, 90 120, 105 45 C 115 45, 130 160, 200 195 C 240 210, 300 210, 350 210" fill="none" stroke="#2563eb" stroke-width="3" id="curve-cold" />
+                    <text x="110" y="32" font-size="9" fill="#2563eb" font-weight="bold">Cold Gas</text>
+
+                    <!-- Hot Temperature Curve (Broad, Flat, Skewed Right) -->
+                    <!-- Rises gradually to peak at (160, 110), then sweeps to a very long asymptotic tail -->
+                    <path d="M 50 210 C 80 210, 120 160, 160 110 C 190 110, 230 185, 290 198 C 330 205, 370 210, 410 210" fill="none" stroke="#ea580c" stroke-width="3" id="curve-hot" />
+                    <text x="220" y="125" font-size="9" fill="#ea580c" font-weight="bold">Hot Gas</text>
+
+                    <!-- Speed Markers on Cold Curve -->
+                    <!-- v_mp (Most probable speed - Peak) -->
+                    <line x1="105" y1="45" x2="105" y2="210" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2" />
+                    <text x="105" y="222" font-size="8" fill="#475569" text-anchor="middle" font-weight="bold">v_mp</text>
+
+                    <!-- v_avg (Average speed) -->
+                    <line x1="118" y1="65" x2="118" y2="210" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="2" />
+                    <text x="122" y="222" font-size="8" fill="#0d9488" text-anchor="middle" font-weight="bold">v_avg</text>
+
+                    <!-- c_rms (Root-mean-square speed) -->
+                    <line x1="132" y1="105" x2="132" y2="210" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="2" />
+                    <text x="142" y="222" font-size="8" fill="#e11d48" text-anchor="middle" font-weight="bold">c_rms</text>
+                </svg>
+                <p class="text-xs text-slate-500 mt-2 text-center max-w-md">
+                    Comparison of speed distributions. Note that the total area under both curves is identical (as the total number of molecules $N$ is constant).
+                </p>
+            </div>
+
+            <div class="space-y-4 text-sm leading-relaxed">
+                <p>
+                    <strong>Key Features of the Speed Distribution:</strong>
+                </p>
+                <ul class="list-disc ml-6 space-y-2">
+                    <li><strong>Three Characteristic Speeds:</strong> On any distribution curve, the speeds are ordered as:
+                        <br><span class="font-bold">Most Probable Speed ($v_{\text{mp}}$) &lt; Mean Speed ($v_{\text{avg}}$) &lt; Root-Mean-Square Speed ($c_{\text{rms}}$)</span>. 
+                        This asymmetry arises because the distribution has a long 'tail' extending to the high-speed end, skewing the average values to the right of the peak.
+                    </li>
+                    <li><strong>Effect of Heating:</strong> As the temperature of the gas rises, the molecules gain kinetic energy. The entire curve **shifts to the right** (the speeds increase) and **flattens out/broadens** (a wider range of molecular velocities is present).</li>
+                    <li><strong>Absolute Zero ($0\text{ K}$):</strong> At absolute zero, the entire distribution collapses into a single vertical delta spike at $v = 0$, representing a complete cessation of thermal motion.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 6: Investigations (themed on Circular Motion) -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-indigo-950 border-b-2 border-emerald-200 pb-2">6. Investigations</h2>
+
+            <!-- Simulation A: Diatomic Molecular Rotation Sandbox -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-xl text-indigo-950">Simulation A: Diatomic Rotational Kinetic Energy (Molecular Circular Motion)</h3>
+                <p class="text-sm">
+                    Observe the circular motion of diatomic molecules. Adjust the Temperature ($T$) slider to heat or cool the gas. Notice how both translational speed ($v_{\text{rms}}$) and circular rotational speed ($\omega$) scale proportionally with $\sqrt{T}$!
+                </p>
+
+                <div class="canvas-container h-[420px] flex flex-col justify-between p-4 bg-slate-900" id="sandbox-rotational">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Interactive: <span class="text-emerald-400 font-bold">Diatomic Circular Rotator</span></div>
+                        <div>Temperature ($T$): <span id="lbl-rot-t" class="text-cyan-400">300 K</span></div>
+                        <div>Mean Translational Speed ($v$): <span id="lbl-rot-v" class="text-orange-400 font-bold">0.0 m/s</span></div>
+                        <div>Mean Circular Spin ($\omega$): <span id="lbl-rot-w" class="text-yellow-400 font-bold">0.0 rad/s</span></div>
+                    </div>
+
+                    <!-- 2D Canvas of spinning molecules -->
+                    <canvas id="canvas-diatomic" class="w-full h-56 bg-slate-950 rounded-xl border border-slate-800"></canvas>
+
+                    <!-- Slider controls -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-white text-xs items-center">
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Adjust Temperature ($T$): <span id="slider-rot-t-lbl" class="text-emerald-400 font-bold">300 K</span></label>
+                            <input type="range" id="slider-rot-t" min="0" max="600" step="10" value="300" class="w-full bg-slate-700 h-1 rounded animate-pulse" oninput="updateRotSim()">
+                        </div>
+                        <div class="text-[10px] text-slate-400 leading-tight">
+                            At $0\text{ K}$ (Absolute Zero), all molecular translation and circular rotation stops. As you heat the chamber, the average rotational energy ($E_{\text{rot}} = \frac{1}{2}I\omega^2$) increases.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation B: The Gas Centrifuge (Centripetal Isotope Separation) -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-xl text-indigo-950">Simulation B: The Gas Centrifuge Isotope Separator</h3>
+                <p class="text-sm">
+                    Explore circular motion on a macroscopic gaseous scale. A gas centrifuge rotates gas molecules in circular motion. Due to centripetal/inertial effects, heavier molecules ($m_{\text{heavy}}$ - purple) experience a larger centripetal force and are flung toward the outer circular boundary, while lighter molecules ($m_{\text{light}}$ - cyan) remain closer to the center axis!
+                </p>
+
+                <div class="canvas-container h-[420px] flex flex-col justify-between p-4 bg-slate-900" id="sandbox-centrifuge">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Apparatus: <span class="text-emerald-400 font-bold">Rotary Gas Centrifuge</span></div>
+                        <div>Rotational Speed ($\omega$): <span id="lbl-cent-w" class="text-yellow-400 font-bold">5.0 rad/s</span></div>
+                        <div>Outer Heavy Concentration: <span id="lbl-cent-ratio" class="text-pink-400 font-bold">50%</span></div>
+                    </div>
+
+                    <!-- 2D Canvas of spinning centrifuge -->
+                    <canvas id="canvas-centrifuge" class="w-full h-56 bg-slate-950 rounded-xl border border-slate-800"></canvas>
+
+                    <!-- Slider controls -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-white text-xs items-center">
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Centrifuge Angular Speed ($\omega$): <span id="slider-cent-w-lbl" class="text-emerald-400 font-bold">5.0 rad/s</span></label>
+                            <input type="range" id="slider-cent-w" min="0" max="15" step="0.5" value="5.0" class="w-full bg-slate-700 h-1 rounded" oninput="updateCentrifugeSim()">
+                        </div>
+                        <div class="text-[10px] text-slate-400 leading-tight">
+                            The circular centrifuge forces a radial pressure gradient. Heavier molecules are pushed outward because the required centripetal force ($F_c = m \omega^2 r$) scales linearly with molecular mass.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Worked Examples -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-emerald-200 pb-2">7. Worked Examples</h2>
+
+            <!-- Worked Example 1 -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded font-bold">Worked Example 1: The Leaky Flask</span>
+                <p class="text-sm text-slate-700 font-semibold mt-2">
+                    Question: An airtight flask of volume $6.0\text{ dm}^3$ ($6.0 \times 10^{-3}\text{ m}^3$) contains air at an initial pressure of $2.5 \times 10^5\text{ Pa}$ and temperature $27.0^\circ\text{C}$ ($300.15\text{ K}$). The flask develops a tiny leak, losing molecules at a constant rate of $3.0 \times 10^{19}\text{ molecules s}^{-1}$. Assuming temperature remains constant, estimate how long it takes for the pressure in the flask to drop to half of its original value.
+                </p>
+                <div class="derivation-block text-xs space-y-2 font-serif">
+                    <p class="font-bold font-sans text-slate-900">Step-by-step Solution:</p>
+                    <p><b>Step 1: Calculate the initial number of gas molecules ($N_{\text{initial}}$)</b><br>
+                    Using the equation of state: $PV = N k_B T$, where $T = 27.0 + 273.15 = 300.15\text{ K}$:<br>
+                    $$N_{\text{initial}} = \frac{P_i V}{k_B T} = \frac{2.5 \times 10^5\text{ Pa} \times 6.0 \times 10^{-3}\text{ m}^3}{1.38 \times 10^{-23}\text{ J K}^{-1} \times 300.15\text{ K}}$$<br>
+                    $$N_{\text{initial}} = \frac{1500}{4.142 \times 10^{-21}} \approx 3.621 \times 10^{23}\text{ molecules}$$</p>
+
+                    <p><b>Step 2: Calculate the number of molecules that must leak out</b><br>
+                    Since pressure is directly proportional to the number of molecules ($P \propto N$) at constant volume and temperature, the pressure falls to half when the number of molecules is halved:<br>
+                    $$\Delta N = \frac{1}{2} N_{\text{initial}} = \frac{3.621 \times 10^{23}}{2} \approx 1.811 \times 10^{23}\text{ molecules}$$</p>
+
+                    <p><b>Step 3: Calculate the time taken ($t$)</b><br>
+                    Using the constant leak rate ($R = 3.0 \times 10^{19}\text{ molecules s}^{-1}$):<br>
+                    $$t = \frac{\Delta N}{R} = \frac{1.811 \times 10^{23}\text{ molecules}}{3.0 \times 10^{19}\text{ molecules s}^{-1}} \approx \mathbf{6037\text{ s}} \quad (\text{approx. } 1.68\text{ hours}).$$</p>
+                </div>
+            </div>
+
+            <!-- Worked Example 2 -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded font-bold">Worked Example 2: Piston in a Vacuum</span>
+                <p class="text-sm text-slate-700 font-semibold mt-2">
+                    Question: A cylinder in a vacuum contains an ideal gas sealed by a frictionless movable piston of mass $10.0\text{ kg}$. The piston rest height is $0.50\text{ m}$ and the cylinder volume is $0.050\text{ m}^3$. The temperature is $19.0^\circ\text{C}$ ($292.15\text{ K}$). Calculate the gas pressure and determine how many molecules there are in the cylinder.
+                </p>
+                <div class="derivation-block text-xs space-y-2 font-serif">
+                    <p class="font-bold font-sans text-slate-900">Step-by-step Solution:</p>
+                    <p><b>Step 1: Calculate cross-sectional area of the cylinder ($A$)</b><br>
+                    $$V = A \cdot h \implies A = \frac{V}{h} = \frac{0.050\text{ m}^3}{0.50\text{ m}} = 0.10\text{ m}^2$$</p>
+
+                    <p><b>Step 2: Determine gas pressure ($P$) required to support the piston</b><br>
+                    The upward force exerted by the gas must balance the downward gravitational force (weight) of the piston since it is in a vacuum:<br>
+                    $$F_g = M \cdot g = 10.0\text{ kg} \times 9.81\text{ m s}^{-2} = 98.1\text{ N}$$<br>
+                    $$P = \frac{F_g}{A} = \frac{98.1\text{ N}}{0.10\text{ m}^2} = \mathbf{981\text{ Pa}}$$</p>
+
+                    <p><b>Step 3: Determine the number of molecules ($N$)</b><br>
+                    Convert temperature to Kelvin: $T = 19.0 + 273.15 = 292.15\text{ K}$:<br>
+                    $$PV = N k_B T \implies N = \frac{PV}{k_B T}$$<br>
+                    $$N = \frac{981\text{ Pa} \times 0.050\text{ m}^3}{1.38 \times 10^{-23}\text{ J K}^{-1} \times 292.15\text{ K}} = \frac{49.05}{4.0317 \times 10^{-21}} \approx \mathbf{1.22 \times 10^{22}\text{ molecules}}.$$</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Calculation Challenges -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-center text-emerald-950 pt-8">Calculation Challenges</h2>
+
+            <!-- Challenge 1 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-emerald-900">Task 1: The Leaky Flask</h3>
+                    <span class="text-slate-400 font-mono text-sm">[5 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed">
+                    An airtight flask of volume $8.0\text{ dm}^3$ ($8.0 \times 10^{-3}\text{ m}^3$) contains air at an initial pressure of $3.0 \times 10^5\text{ Pa}$ and temperature $27.0^\circ\text{C}$ ($300.15\text{ K}$). The flask loses molecules at a constant rate of $4.5 \times 10^{19}\text{ molecules s}^{-1}$ due to a leak.
+                </p>
+                <div class="space-y-4 text-sm">
+                    <div class="space-y-2">
+                        <p class="font-bold">a) Calculate the total initial number of gas molecules ($N_{\text{initial}}$) inside the flask. [2 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Initial molecules" step="1e21">
+                            <span class="text-slate-500 font-semibold">molecules</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold">b) Estimate how long it takes for the pressure to fall to exactly half its original value. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Time taken" step="1">
+                            <span class="text-slate-500 font-semibold">seconds</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask1()" class="bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-emerald-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-1')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-1" class="mt-4 font-medium"></p>
+                <div id="sol-1" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-emerald-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Initial Molecules ($N_{\text{initial}}$)</b><br>
+                    Using $PV = N k_B T$, where $T = 27.0 + 273.15 = 300.15\text{ K}$:<br>
+                    $$N_{\text{initial}} = \frac{P_i V}{k_B T} = \frac{3.0 \times 10^5\text{ Pa} \times 8.0 \times 10^{-3}\text{ m}^3}{1.38 \times 10^{-23}\text{ J K}^{-1} \times 300.15\text{ K}}$$<br>
+                    $$N_{\text{initial}} = \frac{2400}{4.142 \times 10^{-21}} \approx \mathbf{5.79 \times 10^{23}\text{ molecules}}.$$</p>
+                    
+                    <p><b>Part b): Time Taken ($t$)</b><br>
+                    To drop the pressure to half, half the molecules must escape:<br>
+                    $$\Delta N = \frac{1}{2} N_{\text{initial}} = 2.895 \times 10^{23}\text{ molecules}$$<br>
+                    Using the leak rate $R = 4.5 \times 10^{19}\text{ molecules s}^{-1}$:<br>
+                    $$t = \frac{\Delta N}{R} = \frac{2.895 \times 10^{23}}{4.5 \times 10^{19}} \approx \mathbf{6433\text{ s}} \quad (\text{approx. } 1.79\text{ hours}).$$</p>
+                </div>
+            </div>
+
+            <!-- Challenge 2 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-emerald-900">Task 2: Piston Expansion under Heat</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed">
+                    A cylinder in a vacuum contains an ideal gas sealed by a frictionless 10.0 kg movable piston of area $0.10\text{ m}^2$. The initial volume is $0.050\text{ m}^3$ at $19.0^\circ\text{C}$ ($292.15\text{ K}$). (Use $g = 9.81\text{ m s}^{-2}$)
+                </p>
+                <div class="space-y-4 text-sm">
+                    <div class="space-y-2">
+                        <p class="font-bold">a) Calculate the constant gas pressure ($P$) supporting the piston. [2 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Pressure" step="1">
+                            <span class="text-slate-500 font-semibold">Pa</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold">b) The gas is now heated to $152.0^\circ\text{C}$ ($425.15\text{ K}$). Calculate the new volume ($V_{\text{final}}$) of the cylinder, assuming pressure remains constant. [4 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-emerald-500" placeholder="New Volume" step="0.0001">
+                            <span class="text-slate-500 font-semibold">m³</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask2()" class="bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-emerald-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-2')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-2" class="mt-4 font-medium"></p>
+                <div id="sol-2" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-emerald-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Gas Pressure ($P$)</b><br>
+                    The upward force of the gas must support the weight of the piston:<br>
+                    $$F = M \cdot g = 10.0\text{ kg} \times 9.81\text{ m s}^{-2} = 98.1\text{ N}$$<br>
+                    P = \frac{F}{A} = \frac{98.1\text{ N}}{0.10\text{ m}^2} = \mathbf{981\text{ Pa}}.$$</p>
+                    
+                    <p><b>Part b): New Volume ($V_{\text{final}}$)</b><br>
+                    Since pressure is held constant by the gravity load of the piston, we apply Charles's Law:<br>
+                    $$\frac{V_1}{T_1} = \frac{V_2}{T_2} \implies V_2 = V_1 \cdot \left(\frac{T_2}{T_1}\right)$$<br>
+                    Convert temperatures to Kelvin:<br>
+                    $$T_1 = 19.0 + 273.15 = 292.15\text{ K}$$<br>
+                    $$T_2 = 152.0 + 273.15 = 425.15\text{ K}$$<br>
+                    $$V_2 = 0.050\text{ m}^3 \times \left(\frac{425.15\text{ K}}{292.15\text{ K}}\right) \approx \mathbf{0.0728\text{ m}^3}.$$</p>
+                </div>
+            </div>
+
+            <!-- Challenge 3 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-emerald-900">Task 3: Connected Gas Vessels</h3>
+                    <span class="text-slate-400 font-mono text-sm">[4 Marks]</span>
+                </div>
+                
+                <!-- SVG Vector Illustration for Task 3 -->
+                <div class="canvas-container h-44 bg-white border border-slate-100 flex items-center justify-center p-2 mb-4">
+                    <svg width="300" height="150" viewBox="0 0 300 150" class="overflow-visible">
+                        <!-- Connecting Tube -->
+                        <rect x="80" y="66" width="140" height="10" fill="#64748b" stroke="#334155" />
+                        
+                        <!-- Left Vessel (6 m3) -->
+                        <circle cx="80" cy="71" r="35" fill="#475569" stroke="#1e293b" stroke-width="2" />
+                        <text x="80" y="68" font-size="9" fill="#ffffff" font-weight="bold" text-anchor="middle">12 atm</text>
+                        <text x="80" y="82" font-size="9" fill="#93c5fd" font-weight="bold" text-anchor="middle">6 m³</text>
+                        
+                        <!-- Right Vessel (3 m3) -->
+                        <circle cx="220" cy="71" r="25" fill="#475569" stroke="#1e293b" stroke-width="2" />
+                        <text x="220" y="68" font-size="8" fill="#ffffff" font-weight="bold" text-anchor="middle">6 atm</text>
+                        <text x="220" y="80" font-size="8" fill="#93c5fd" font-weight="bold" text-anchor="middle">3 m³</text>
+                        
+                        <!-- Connecting Valve in the middle -->
+                        <g transform="translate(150, 50)">
+                            <rect x="-4" y="0" width="8" height="42" fill="#ef4444" stroke="#991b1b" />
+                            <ellipse cx="0" cy="0" rx="10" ry="4" fill="#ef4444" stroke="#991b1b" />
+                            <text x="0" y="-8" font-size="8" fill="#ef4444" font-weight="bold" text-anchor="middle">Valve</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <p class="mb-4 text-sm leading-relaxed">
+                    Two ideal gases are kept at the same temperature in two containers separated by a closed valve. In one container, the pressure is $12\text{ atm}$ and the volume is $6\text{ m}^3$. In the other container, the pressure is $6\text{ atm}$ and the volume is $3\text{ m}^3$. 
+                </p>
+                <div class="space-y-4 font-sans text-sm">
+                    <div class="space-y-2">
+                        <p class="font-bold">Calculate the final equilibrium pressure ($P_f$) when the valve is opened and the gases are allowed to mix, assuming the temperature remains constant. [4 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task3-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Final Pressure" step="0.1">
+                            <span class="text-slate-500 text-sm">atm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask3()" class="bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold">Check Answer</button>
+                    <button onclick="toggleSolution('sol-3')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-3" class="mt-4 font-medium"></p>
+                <div id="sol-3" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-emerald-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p>Since the temperature remains constant, we can apply Boyle's Law. The total number of gas molecules (or moles) is conserved, meaning the initial $PV$ product sum equals the final combined $PV$ product:<br>
+                    $$P_1 V_1 + P_2 V_2 = P_f V_f$$</p>
+                    <p>The final volume $V_f$ when the valve is open is the sum of both containers:<br>
+                    $$V_f = V_1 + V_2 = 6.0\text{ m}^3 + 3.0\text{ m}^3 = 9.0\text{ m}^3$$</p>
+                    <p>Substitute values:<br>
+                    $$(12.0\text{ atm} \times 6.0\text{ m}^3) + (6.0\text{ atm} \times 3.0\text{ m}^3) = P_f \times 9.0\text{ m}^3$$<br>
+                    $$72.0 + 18.0 = 9.0 \cdot P_f \implies 90.0 = 9.0 \cdot P_f \implies P_f = \mathbf{10.0\text{ atm}}.$$</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Knowledge Check (MCQs) -->
+        <section class="space-y-8 bg-emerald-50/30 p-8 rounded-3xl border border-emerald-100">
+            <h2 class="text-3xl font-bold text-indigo-900 border-b-2 border-indigo-200 pb-2">Quick Knowledge Check</h2>
+            <div id="quiz-container" class="space-y-8">
+                <!-- Q1 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">1. How does a gas generate microscopic pressure on its container walls?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(1, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-1">A: Due to gravitational sedimentation force.</button>
+                        <button onclick="checkMCQ(1, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-1">B: Due to the rate of change of momentum of elastically colliding gas molecules.</button>
+                        <button onclick="checkMCQ(1, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-1">C: Due to the electrostatic attraction between the molecules and the boundaries.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">2. What type of molecular motion represents the rotational degrees of freedom of diatomic gas molecules?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(2, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-2">A: Linear translation along the three axes.</button>
+                        <button onclick="checkMCQ(2, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-2">B: Continuous circular motion about their shared center of mass.</button>
+                        <button onclick="checkMCQ(2, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-2">C: Static vibrations along a lattice structure.</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">3. During centrifugation, why are heavier gas molecules pushed toward the outer wall of the rotating cylinder?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(3, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-3">A: Because their random thermal velocity is higher than lighter molecules.</button>
+                        <button onclick="checkMCQ(3, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-3">B: Because their larger mass increases the required centripetal force ($F_c = m\omega^2r$), pulling them outward due to inertia.</button>
+                        <button onclick="checkMCQ(3, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-3">C: Because they experience high magnetic torque.</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">4. Under which of the following set of conditions does a real gas behave most like a theoretical ideal gas?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(4, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-4">A: Low temperatures and extremely high pressures.</button>
+                        <button onclick="checkMCQ(4, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-4">B: High temperatures and low pressures.</button>
+                        <button onclick="checkMCQ(4, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-4">C: Moderate temperatures and very high densities.</button>
+                        <button onclick="checkMCQ(4, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-4">D: At absolute zero ($0\text{ K}$) under vacuum.</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">5. As the absolute temperature of an ideal gas sample is increased, how does the Maxwell-Boltzmann distribution curve change?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(5, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-5">A: The peak shifts to the left and becomes narrower and taller.</button>
+                        <button onclick="checkMCQ(5, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-5">B: The peak shifts to the right and becomes broader and flatter.</button>
+                        <button onclick="checkMCQ(5, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-5">C: The entire curve remains identical but shifts horizontally to the right.</button>
+                        <button onclick="checkMCQ(5, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-emerald-50 transition quiz-opt-5">D: The area under the curve increases as molecular density increases.</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-sm"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-emerald-200 py-12 px-6 text-center text-sm border-t border-emerald-950">
+        <p>&copy; 2026 Gas Laws & Kinetic Theory Module. Physical typography and equations formatted in LaTeX.</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DYNAMIC STATE FOR INTERACTIVE LABS
+        // ==========================================
+        
+        // --- Simulation A (Diatomic Rotator) ---
+        const canvasRot = document.getElementById('canvas-diatomic');
+        const ctxRot = canvasRot.getContext('2d');
+        let rotParticles = [];
+        const numRotParticles = 18;
+        let rotTemp = 300; // Kelvin
+        let rotAnimId;
+
+        // --- Simulation B (Gas Centrifuge) ---
+        const canvasCent = document.getElementById('canvas-centrifuge');
+        const ctxCent = canvasCent.getContext('2d');
+        let centParticles = [];
+        const numCentParticles = 60;
+        let centOmega = 5.0; // rad/s
+        let centAnimId;
+
+        // Initialize diatomic particles
+        function initDiatomicParticles() {
+            rotParticles = [];
+            canvasRot.width = canvasRot.parentElement.clientWidth - 24;
+            canvasRot.height = 192;
+
+            for (let i = 0; i < numRotParticles; i++) {
+                rotParticles.push({
+                    x: Math.random() * (canvasRot.width - 40) + 20,
+                    y: Math.random() * (canvasRot.height - 40) + 20,
+                    vx: (Math.random() - 0.5) * 1.5,
+                    vy: (Math.random() - 0.5) * 1.5,
+                    r: 5,
+                    angle: Math.random() * Math.PI * 2,
+                    omega: (Math.random() - 0.5) * 0.15
+                });
+            }
+        }
+
+        // Initialize centrifuge particles (half heavy [purple], half light [cyan])
+        function initCentrifugeParticles() {
+            centParticles = [];
+            canvasCent.width = canvasCent.parentElement.clientWidth - 24;
+            canvasCent.height = 192;
+
+            const cx = canvasCent.width / 2;
+            const cy = canvasCent.height / 2;
+
+            for (let i = 0; i < numCentParticles; i++) {
+                const isHeavy = i < numCentParticles / 2;
+                // Generate randomly inside cylinder of radius 80
+                const theta = Math.random() * Math.PI * 2;
+                const r = Math.random() * 60;
+                centParticles.push({
+                    x: cx + r * Math.cos(theta),
+                    y: cy + r * Math.sin(theta),
+                    vx: (Math.random() - 0.5) * 1.0,
+                    vy: (Math.random() - 0.5) * 1.0,
+                    r: 3.5,
+                    isHeavy: isHeavy
+                });
+            }
+        }
+
+        // --- Simulation A Loop ---
+        function updateRotSim() {
+            rotTemp = parseFloat(document.getElementById('slider-rot-t').value);
+            document.getElementById('slider-rot-t-lbl').innerText = rotTemp + ' K';
+            document.getElementById('lbl-rot-t').innerText = rotTemp + ' K';
+
+            // RMS speeds proportional to sqrt(T)
+            const v_rms = 12.4 * Math.sqrt(rotTemp);
+            const w_rms = 2.1 * Math.sqrt(rotTemp);
+
+            document.getElementById('lbl-rot-v').innerText = v_rms.toFixed(1) + ' m/s';
+            document.getElementById('lbl-rot-w').innerText = w_rms.toFixed(1) + ' rad/s';
+        }
+
+        function stepRotSim() {
+            ctxRot.clearRect(0, 0, canvasRot.width, canvasRot.height);
+
+            const speedFactor = Math.sqrt(rotTemp / 300);
+
+            rotParticles.forEach(p => {
+                p.x += p.vx * speedFactor * 1.5;
+                p.y += p.vy * speedFactor * 1.5;
+
+                // Wall Bounces
+                if (p.x - 12 < 0) { p.x = 12; p.vx = -p.vx; }
+                if (p.x + 12 > canvasRot.width) { p.x = canvasRot.width - 12; p.vx = -p.vx; }
+                if (p.y - 12 < 0) { p.y = 12; p.vy = -p.vy; }
+                if (p.y + 12 > canvasRot.height) { p.y = canvasRot.height - 12; p.vy = -p.vy; }
+
+                // Rotate about center of mass
+                p.angle += p.omega * speedFactor * 2.5;
+
+                // Draw dumbbell link line representing bond
+                const ax = p.x + 10 * Math.cos(p.angle);
+                const ay = p.y + 10 * Math.sin(p.angle);
+                const bx = p.x - 10 * Math.cos(p.angle);
+                const by = p.y - 10 * Math.sin(p.angle);
+
+                ctxRot.strokeStyle = '#64748b';
+                ctxRot.lineWidth = 2;
+                ctxRot.beginPath();
+                ctxRot.moveTo(ax, ay);
+                ctxRot.lineTo(bx, by);
+                ctxRot.stroke();
+
+                // Atom A
+                ctxRot.beginPath();
+                ctxRot.arc(ax, ay, p.r, 0, Math.PI * 2);
+                ctxRot.fillStyle = '#10b981';
+                ctxRot.fill();
+
+                // Atom B
+                ctxRot.beginPath();
+                ctxRot.arc(bx, by, p.r, 0, Math.PI * 2);
+                ctxRot.fillStyle = '#10b981';
+                ctxRot.fill();
+            });
+
+            rotAnimId = requestAnimationFrame(stepRotSim);
+        }
+
+        // --- Simulation B Loop ---
+        function updateCentrifugeSim() {
+            centOmega = parseFloat(document.getElementById('slider-cent-w').value);
+            document.getElementById('slider-cent-w-lbl').innerText = centOmega.toFixed(1) + ' rad/s';
+            document.getElementById('lbl-cent-w').innerText = centOmega.toFixed(1) + ' rad/s';
+        }
+
+        function stepCentrifugeSim() {
+            ctxCent.clearRect(0, 0, canvasCent.width, canvasCent.height);
+
+            const cx = canvasCent.width / 2;
+            const cy = canvasCent.height / 2;
+            const maxRadius = 80;
+
+            // Draw spinning outer centrifuge boundary circle
+            ctxCent.strokeStyle = '#3b4f6e';
+            ctxCent.lineWidth = 3;
+            ctxCent.beginPath();
+            ctxCent.arc(cx, cy, maxRadius, 0, Math.PI * 2);
+            ctxCent.stroke();
+
+            // Draw center spindle
+            ctxCent.fillStyle = '#64748b';
+            ctxCent.beginPath();
+            ctxCent.arc(cx, cy, 6, 0, Math.PI * 2);
+            ctxCent.fill();
+
+            let heavyCountOuter = 0;
+            let heavyTotal = numCentParticles / 2;
+
+            centParticles.forEach(p => {
+                // Vector coordinates relative to center of rotation
+                let rx = p.x - cx;
+                let ry = p.y - cy;
+                let rDist = Math.sqrt(rx * rx + ry * ry);
+
+                // Circular Coriolis/Centripetal tangential drift force
+                // We add a radial outward drift speed scaling with mass, radius and omega^2
+                const massFactor = p.isHeavy ? 1.5 : 0.6;
+                const driftSpeed = 0.005 * massFactor * (centOmega * centOmega) * rDist * 0.05;
+
+                // Drift outward
+                if (rDist > 0) {
+                    p.x += (rx / rDist) * driftSpeed;
+                    p.y += (ry / rDist) * driftSpeed;
+                }
+
+                // Random thermal movement
+                p.x += p.vx * 0.8;
+                p.y += p.vy * 0.8;
+
+                // Boundary collision checks on outer cylinder wall
+                rx = p.x - cx;
+                ry = p.y - cy;
+                rDist = Math.sqrt(rx * rx + ry * ry);
+                if (rDist + p.r > maxRadius) {
+                    // bounce inward
+                    p.x = cx + (rx / rDist) * (maxRadius - p.r);
+                    p.y = cy + (ry / rDist) * (maxRadius - p.r);
+                    p.vx = -p.vx;
+                    p.vy = -p.vy;
+                }
+
+                if (p.isHeavy && rDist > maxRadius * 0.7) {
+                    heavyCountOuter++;
+                }
+
+                // Render particles
+                ctxCent.beginPath();
+                ctxCent.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctxCent.fillStyle = p.isHeavy ? '#a855f7' : '#22d3ee'; // Heavy (purple), Light (cyan)
+                ctxCent.fill();
+            });
+
+            // Update concentration ratio
+            const pct = Math.round((heavyCountOuter / heavyTotal) * 100);
+            document.getElementById('lbl-cent-ratio').innerText = pct + '%';
+
+            centAnimId = requestAnimationFrame(stepCentrifugeSim);
+        }
+
+        // ==========================================
+        // WORKBOOK CHALLENGES LOGIC
+        // ==========================================
+        function toggleSolution(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        function checkTask1() {
+            const valA = parseFloat(document.getElementById('task1a-input').value);
+            const valB = parseFloat(document.getElementById('task1b-input').value);
+            const msg = document.getElementById('msg-task-1');
+
+            // a) N = 5.79e23 (accepts 5.7e23 to 5.9e23)
+            // b) t = 6433 seconds (accepts 6400 to 6500)
+            let correctA = Math.abs(valA - 5.79e23) < 0.15e23 || Math.abs(valA - 5.8e23) < 0.15e23;
+            let correctB = Math.abs(valB - 6433) < 100;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! Initial molecules is 5.79 × 10²³ and pressure drops to half after approx. 6433 s.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = `Partial Success! ${correctA ? 'Part (a) is correct.' : 'Part (b) is correct.'} Check remaining part.`;
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Check your calculations against the full solution modal.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask2() {
+            const valA = parseFloat(document.getElementById('task2a-input').value);
+            const valB = parseFloat(document.getElementById('task2b-input').value);
+            const msg = document.getElementById('msg-task-2');
+
+            // a) P = 981 Pa
+            // b) V = 0.0728 m^3 (accepts 0.072 to 0.073)
+            let correctA = Math.abs(valA - 981) < 2;
+            let correctB = Math.abs(valB - 0.0728) < 0.001 || Math.abs(valB - 0.073) < 0.001;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! The constant gas pressure is 981 Pa and final expanded volume is 0.0728 m³.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = `Partial Success! Check the incorrect part.`;
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Use P = F/A for pressure, and Charles's Law: V1/T1 = V2/T2 for the expansion.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask3() {
+            const val = parseFloat(document.getElementById('task3-input').value);
+            const msg = document.getElementById('msg-task-3');
+
+            // Pf = 10.0 atm
+            if (Math.abs(val - 10.0) < 0.1) {
+                msg.textContent = "Correct! The final mixed gas equilibrium pressure is exactly 10.0 atm.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else {
+                msg.textContent = "Incorrect. Remember that P1*V1 + P2*V2 = Pf*(V1 + V2) at constant temperature.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        // ==========================================
+        // MCQ SELF ASSESSMENT LOGIC
+        // ==========================================
+        const mcqAnswers = {
+            1: 'B',
+            2: 'B',
+            3: 'B',
+            4: 'B',
+            5: 'B'
+        };
+
+        function checkMCQ(qNum, selected) {
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            const buttons = document.querySelectorAll(`.quiz-opt-${qNum}`);
+            
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            if (selected === mcqAnswers[qNum]) {
+                feedback.innerText = "Correct! Your thermodynamic mechanics are spot on.";
+                feedback.classList.add('text-green-600');
+            } else {
+                feedback.innerText = `Incorrect. The correct answer was option ${mcqAnswers[qNum]}.`;
+                feedback.classList.add('text-red-600');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-indigo-500');
+                if (btn.innerText.startsWith(selected)) {
+                    btn.classList.add('ring-2', 'ring-indigo-500');
+                }
+            });
+        }
+
+        // Launch scripts
+        initDiatomicParticles();
+        initCentrifugeParticles();
+        updateRotSim();
+        updateCentrifugeSim();
+        
+        stepRotSim();
+        stepCentrifugeSim();
+
+        window.addEventListener('resize', () => {
+            initDiatomicParticles();
+            initCentrifugeParticles();
+        });
+    </script>
+</body>
+</html>
